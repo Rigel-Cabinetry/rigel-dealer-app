@@ -1,0 +1,20 @@
+/* Highlight customization/modification lines in the SO order lines tree */
+
+.o_list_table .o_data_row.o_row_decoration_success {
+    background-color: #e8f5f3 !important; /* light mint */
+    border-left: 4px solid #26a69a !important; /* teal accent */
+}
+
+.o_list_table .o_data_row.o_row_decoration_success:hover {
+    background-color: #d4f1ed !important;
+}
+
+/* Scoped to the order_line field widget for specificity */
+.o_field_widget[name="order_line"] .o_list_table .o_data_row.o_row_decoration_success {
+    background-color: #e0f2f1 !important;
+    border-left: 4px solid #26a69a !important;
+}
+
+.o_list_table .o_data_row.o_row_decoration_success .o_field_widget {
+    color: #212529 !important;
+}

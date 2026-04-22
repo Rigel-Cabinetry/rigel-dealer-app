@@ -106,7 +106,7 @@ The following optional columns are added to the Sales Order line tree. They are 
 
 #### SO Line Form (dialog)
 
-A **"Cabinet Specifications"** group is appended to the bottom of the SO line form dialog with all dimension and spec fields arranged in two columns.
+Cabinet spec fields are visible as optional columns in the SO lines tree. There is no separate line form dialog in Odoo 18.
 
 ---
 

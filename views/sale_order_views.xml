@@ -3,45 +3,22 @@
     <data>
 
         <!-- ============================================================
-             sale.order.line — Additional cabinet spec columns in the
-             Order Lines tree + a collapsible detail group in the line form.
+             sale.order — Add cabinet spec columns to the order lines tree.
+             All columns are optional (hidden by default except cabinet_code).
         ============================================================ -->
-
-        <!-- Extend the inline SO line form (dialog opened from the lines tree) -->
-        <record id="view_sale_order_line_form_rigel_dealer" model="ir.ui.view">
-            <field name="name">sale.order.line.form.rigel_dealer</field>
-            <field name="model">sale.order.line</field>
-            <field name="inherit_id" ref="sale.view_order_line_form"/>
-            <field name="arch" type="xml">
-                <xpath expr="//group[last()]" position="after">
-                    <group string="Cabinet Specifications" name="cabinet_specs">
-                        <group>
-                            <field name="width"/>
-                            <field name="height"/>
-                            <field name="depth"/>
-                        </group>
-                        <group>
-                            <field name="door_style"/>
-                            <field name="finish_color"/>
-                            <field name="species"/>
-                            <field name="assembly_type"/>
-                            <field name="hinge"/>
-                        </group>
-                    </group>
-                </xpath>
-            </field>
-        </record>
-
-        <!-- Extend the SO form — add cabinet spec columns to the order lines tree -->
         <record id="view_sale_order_form_rigel_dealer" model="ir.ui.view">
             <field name="name">sale.order.form.rigel_dealer</field>
             <field name="model">sale.order</field>
             <field name="inherit_id" ref="sale.view_order_form"/>
             <field name="arch" type="xml">
-                <!-- Add cabinet spec columns after the standard product columns -->
+                <xpath expr="//field[@name='order_line']/list"
+                       position="attributes">
+                    <attribute name="decoration-success">is_customization == True</attribute>
+                </xpath>
                 <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']"
                        position="after">
                     <field name="cabinet_code" optional="show" string="Code"/>
+                    <field name="is_customization" column_invisible="1"/>
                     <field name="width" optional="hide" string="W (in)"/>
                     <field name="height" optional="hide" string="H (in)"/>
                     <field name="depth" optional="hide" string="D (in)"/>
@@ -51,6 +28,30 @@
                     <field name="assembly_type" optional="hide"/>
                     <field name="hinge" optional="hide"/>
                     <field name="import_cost" optional="hide" string="Import Cost"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Additional Items" name="additional_items_page">
+                        <div class="alert alert-info" role="alert">
+                            These items are automatically appended as a separate section
+                            at the bottom of the order lines every time a 2020 Design
+                            XML is imported. Add products here once and they will
+                            survive every re-import.
+                        </div>
+                        <field name="additional_item_ids"
+                               nolabel="1"
+                               context="{'default_order_id': id}">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id" readonly="1"/>
+                                <field name="list_price" readonly="1" string="List Price"/>
+                                <field name="estimated_subtotal" readonly="1"/>
+                                <field name="notes"/>
+                            </list>
+                        </field>
+                    </page>
                 </xpath>
             </field>
         </record>

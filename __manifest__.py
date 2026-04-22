@@ -28,4 +28,9 @@
     ],
     'installable': True,
     'application': True,
+    'assets': {
+        'web.assets_backend': [
+            'rigel_dealer_app/static/src/css/customization_rows.css',
+        ],
+    },
 }
