@@ -11,10 +11,40 @@
             <field name="model">sale.order</field>
             <field name="inherit_id" ref="sale.view_order_form"/>
             <field name="arch" type="xml">
+
+                <!-- 2020 Design Import tab — before the first existing notebook page -->
+                <xpath expr="//notebook/page[1]" position="before">
+                    <page string="2020 Design Import" name="design_import_page">
+                        <group string="Upload Design File">
+                            <field name="xml_filename" invisible="1"/>
+                            <field name="xml_file"
+                                   widget="binary"
+                                   filename="xml_filename"
+                                   string="XML File"
+                                   options="{'accepted_file_extensions': '.xml'}"/>
+                        </group>
+                        <div class="mt-2">
+                            <button name="action_import_from_design"
+                                    string="Import from 2020 Design"
+                                    type="object"
+                                    class="btn btn-primary"
+                                    invisible="not xml_file or state in ('sale', 'done', 'cancel')"/>
+                            <button name="action_recalculate_prices"
+                                    string="Recalculate Prices"
+                                    type="object"
+                                    class="btn btn-secondary ms-2"
+                                    invisible="state != 'draft'"/>
+                        </div>
+                    </page>
+                </xpath>
+
+                <!-- Green highlight for customization/attachment lines -->
                 <xpath expr="//field[@name='order_line']/list"
                        position="attributes">
                     <attribute name="decoration-success">is_customization == True</attribute>
                 </xpath>
+
+                <!-- Cabinet spec columns (optional) -->
                 <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']"
                        position="after">
                     <field name="cabinet_code" optional="show" string="Code"/>
@@ -29,6 +59,8 @@
                     <field name="hinge" optional="hide"/>
                     <field name="import_cost" optional="hide" string="Import Cost"/>
                 </xpath>
+
+                <!-- Additional Items tab -->
                 <xpath expr="//notebook" position="inside">
                     <page string="Additional Items" name="additional_items_page">
                         <div class="alert alert-info" role="alert">

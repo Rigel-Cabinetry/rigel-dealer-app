@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_config_settings_rigel_dealer" model="ir.ui.view">
+            <field name="name">res.config.settings.rigel_dealer</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app string="2020 Design Import"
+                         name="rigel_dealer_app">
+
+                        <block title="API Connection" name="design_import_api_connection">
+                            <setting id="design_import_api_endpoint_setting"
+                                     string="API Endpoint"
+                                     help="Base URL of the parsing API hosted on Rigel's Odoo instance. No trailing slash.">
+                                <field name="design_import_api_endpoint"
+                                       placeholder="https://rigel.odoo.sh/api/design_import"/>
+                            </setting>
+                            <setting id="design_import_api_key_setting"
+                                     string="API Key"
+                                     help="Bearer token issued by Rigel for this dealer.">
+                                <field name="design_import_api_key"
+                                       password="True"
+                                       placeholder="Paste your API key here"/>
+                            </setting>
+                        </block>
+
+                        <block title="Import Defaults" name="design_import_defaults">
+                            <setting id="design_import_autocreate_category_setting"
+                                     string="Auto-create Product Category"
+                                     help="Products auto-created from unmatched import codes are placed in this category.">
+                                <field name="design_import_autocreate_category_id"/>
+                            </setting>
+                            <setting id="design_import_default_markup_setting"
+                                     string="Default Markup %"
+                                     help="Pre-filled markup in the Markup Wizard; user can override per import.">
+                                <field name="design_import_default_markup_pct"/>
+                            </setting>
+                        </block>
+
+                    </app>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

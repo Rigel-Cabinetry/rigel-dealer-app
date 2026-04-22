@@ -1,2 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_design_import_additional_item_user,design_import.additional.item user,model_design_import_additional_item,,1,1,1,1
+access_design_import_markup_wizard_user,design_import.markup.wizard user,model_design_import_markup_wizard,,1,1,1,1
+access_design_import_markup_wizard_line_user,design_import.markup.wizard.line user,model_design_import_markup_wizard_line,,1,1,1,1
+access_design_import_confirm_replace_wizard_user,design_import.confirm.replace.wizard user,model_design_import_confirm_replace_wizard,,1,1,1,1
