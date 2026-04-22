@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ============================================================
+             sale.order.line — Additional cabinet spec columns in the
+             Order Lines tree + a collapsible detail group in the line form.
+        ============================================================ -->
+
+        <!-- Extend the inline SO line form (dialog opened from the lines tree) -->
+        <record id="view_sale_order_line_form_rigel_dealer" model="ir.ui.view">
+            <field name="name">sale.order.line.form.rigel_dealer</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="sale.view_order_line_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[last()]" position="after">
+                    <group string="Cabinet Specifications" name="cabinet_specs">
+                        <group>
+                            <field name="width"/>
+                            <field name="height"/>
+                            <field name="depth"/>
+                        </group>
+                        <group>
+                            <field name="door_style"/>
+                            <field name="finish_color"/>
+                            <field name="species"/>
+                            <field name="assembly_type"/>
+                            <field name="hinge"/>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Extend the SO form — add cabinet spec columns to the order lines tree -->
+        <record id="view_sale_order_form_rigel_dealer" model="ir.ui.view">
+            <field name="name">sale.order.form.rigel_dealer</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Add cabinet spec columns after the standard product columns -->
+                <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']"
+                       position="after">
+                    <field name="cabinet_code" optional="show" string="Code"/>
+                    <field name="width" optional="hide" string="W (in)"/>
+                    <field name="height" optional="hide" string="H (in)"/>
+                    <field name="depth" optional="hide" string="D (in)"/>
+                    <field name="door_style" optional="hide"/>
+                    <field name="finish_color" optional="hide"/>
+                    <field name="species" optional="hide"/>
+                    <field name="assembly_type" optional="hide"/>
+                    <field name="hinge" optional="hide"/>
+                    <field name="import_cost" optional="hide" string="Import Cost"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
