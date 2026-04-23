@@ -203,7 +203,6 @@ class SaleOrder(models.Model):
                 'product_uom': uom_id,
                 'name': description or product.name,
                 'price_unit': round(cost_price * (1 + default_markup / 100.0), 2),
-                'purchase_price': cost_price,
                 'import_cost': cost_price,
                 'cabinet_code': manuf_code,
                 'is_customization': bool(line_data.get('is_customization')),
@@ -216,6 +215,10 @@ class SaleOrder(models.Model):
                 'assembly_type': assembly_type,
                 'hinge': line_data.get('hinge', ''),
             }
+
+            # purchase_price is added by sale_margin — only set if available
+            if 'purchase_price' in SolModel._fields:
+                line_vals['purchase_price'] = cost_price
 
             SolModel.create(line_vals)
 

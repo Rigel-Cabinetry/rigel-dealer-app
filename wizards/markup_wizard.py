@@ -65,13 +65,14 @@ class MarkupWizard(models.TransientModel):
 
     def action_apply(self):
         self.ensure_one()
+        has_purchase_price = 'purchase_price' in self.env['sale.order.line']._fields
         for line in self.line_ids:
             if line.sol_id:
                 new_price = line.import_cost * (1 + self.markup_pct / 100.0)
-                line.sol_id.write({
-                    'price_unit': round(new_price, 2),
-                    'purchase_price': line.import_cost,
-                })
+                vals = {'price_unit': round(new_price, 2)}
+                if has_purchase_price:
+                    vals['purchase_price'] = line.import_cost
+                line.sol_id.write(vals)
         return {'type': 'ir.actions.act_window_close'}
 
     def action_skip(self):
