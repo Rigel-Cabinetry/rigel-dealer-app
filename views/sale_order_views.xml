@@ -29,12 +29,28 @@
                                     type="object"
                                     class="btn btn-primary"
                                     invisible="not xml_file or state in ('sale', 'done', 'cancel')"/>
-                            <button name="action_recalculate_prices"
-                                    string="Recalculate Prices"
-                                    type="object"
-                                    class="btn btn-secondary ms-2"
-                                    invisible="state != 'draft'"/>
                         </div>
+                        <separator string="Additional Items"/>
+                        <div class="alert alert-info" role="alert">
+                            These items are automatically appended as a separate section
+                            at the bottom of the order lines every time a 2020 Design
+                            XML is imported. Add products here once and they will
+                            survive every re-import.
+                        </div>
+                        <field name="additional_item_ids"
+                               nolabel="1"
+                               context="{'default_order_id': id}">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="uom_id" readonly="1"/>
+                                <field name="list_price" readonly="1" string="List Price"/>
+                                <field name="estimated_subtotal" readonly="1"/>
+                                <field name="notes"/>
+                            </list>
+                        </field>
                     </page>
                 </xpath>
 
@@ -58,32 +74,6 @@
                     <field name="assembly_type" optional="hide"/>
                     <field name="hinge" optional="hide"/>
                     <field name="import_cost" optional="hide" string="Import Cost"/>
-                </xpath>
-
-                <!-- Additional Items tab -->
-                <xpath expr="//notebook" position="inside">
-                    <page string="Additional Items" name="additional_items_page">
-                        <div class="alert alert-info" role="alert">
-                            These items are automatically appended as a separate section
-                            at the bottom of the order lines every time a 2020 Design
-                            XML is imported. Add products here once and they will
-                            survive every re-import.
-                        </div>
-                        <field name="additional_item_ids"
-                               nolabel="1"
-                               context="{'default_order_id': id}">
-                            <list editable="bottom">
-                                <field name="sequence" widget="handle"/>
-                                <field name="product_id"/>
-                                <field name="description"/>
-                                <field name="quantity"/>
-                                <field name="uom_id" readonly="1"/>
-                                <field name="list_price" readonly="1" string="List Price"/>
-                                <field name="estimated_subtotal" readonly="1"/>
-                                <field name="notes"/>
-                            </list>
-                        </field>
-                    </page>
                 </xpath>
             </field>
         </record>
