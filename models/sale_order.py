@@ -158,6 +158,11 @@ class SaleOrder(models.Model):
         except (ValueError, TypeError):
             default_markup = 0.0
 
+        # Partner discount (set by design_flex_discount_id if rigel_production_flow is installed)
+        discount_pct = 0.0
+        if 'design_flex_discount_id' in self.env['res.partner']._fields:
+            discount_pct = self.partner_id.design_flex_discount_id.percentage or 0.0
+
         unmatched_codes = []
         SolModel = self.env['sale.order.line']
         ProductModel = self.env['product.product']
@@ -169,6 +174,9 @@ class SaleOrder(models.Model):
             qty = line_data.get('qty', 1)
             cost_price = float(line_data.get('cost_price') or 0.0)
             uom_name = line_data.get('uom', '')
+
+            # Apply partner discount to get dealer cost
+            dealer_cost = round(cost_price * (1 - discount_pct / 100.0), 4)
 
             product = ProductModel.search(
                 [('default_code', '=', manuf_code)], limit=1
@@ -202,8 +210,8 @@ class SaleOrder(models.Model):
                 'product_uom_qty': qty,
                 'product_uom': uom_id,
                 'name': description or product.name,
-                'price_unit': round(cost_price * (1 + default_markup / 100.0), 2),
-                'import_cost': cost_price,
+                'price_unit': round(dealer_cost * (1 + default_markup / 100.0), 2),
+                'import_cost': dealer_cost,
                 'cabinet_code': manuf_code,
                 'is_customization': bool(line_data.get('is_customization')),
                 'width': line_data.get('width', 0.0),
@@ -218,7 +226,7 @@ class SaleOrder(models.Model):
 
             # purchase_price is added by sale_margin — only set if available
             if 'purchase_price' in SolModel._fields:
-                line_vals['purchase_price'] = cost_price
+                line_vals['purchase_price'] = dealer_cost
 
             SolModel.create(line_vals)
 
