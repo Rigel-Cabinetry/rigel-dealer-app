@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_rigel_dealer"
+              inherit_id="sale.report_saleorder_document">
+
+        <!--
+            Extend the description cell of each regular order line to show
+            cabinet specification details (code, dimensions, finish, etc.)
+            when they are present.
+        -->
+        <xpath expr="//td[@name='td_name']" position="inside">
+            <t t-if="not line.display_type and (
+                line.cabinet_code
+                or line.width or line.height or line.depth
+                or line.door_style or line.finish_color
+                or line.species or line.assembly_type or line.hinge
+            )">
+                <div class="mt-1" style="font-size: 0.85em; color: #555;">
+                    <t t-if="line.cabinet_code">
+                        <span style="font-weight: 600;">Code:</span>
+                        <span t-out="line.cabinet_code"/>&amp;nbsp;&amp;nbsp;
+                    </t>
+                    <t t-if="line.width or line.height or line.depth">
+                        <span style="font-weight: 600;">Dimensions:</span>
+                        <span t-out="'%.4g' % (line.width or 0)"/>&#x22;W
+                        &#xd7;
+                        <span t-out="'%.4g' % (line.height or 0)"/>&#x22;H
+                        &#xd7;
+                        <span t-out="'%.4g' % (line.depth or 0)"/>&#x22;D
+                        &amp;nbsp;&amp;nbsp;
+                    </t>
+                    <t t-if="line.door_style">
+                        <span style="font-weight: 600;">Door Style:</span>
+                        <span t-out="line.door_style"/>&amp;nbsp;&amp;nbsp;
+                    </t>
+                    <t t-if="line.finish_color">
+                        <span style="font-weight: 600;">Finish:</span>
+                        <span t-out="line.finish_color"/>&amp;nbsp;&amp;nbsp;
+                    </t>
+                    <t t-if="line.species">
+                        <span style="font-weight: 600;">Species:</span>
+                        <span t-out="line.species"/>&amp;nbsp;&amp;nbsp;
+                    </t>
+                    <t t-if="line.assembly_type">
+                        <span style="font-weight: 600;">Assembly:</span>
+                        <span t-out="dict(line._fields['assembly_type'].selection).get(line.assembly_type, line.assembly_type)"/>
+                        &amp;nbsp;&amp;nbsp;
+                    </t>
+                    <t t-if="line.hinge">
+                        <span style="font-weight: 600;">Hinge:</span>
+                        <span t-out="line.hinge"/>
+                    </t>
+                </div>
+            </t>
+        </xpath>
+
+    </template>
+</odoo>

@@ -30,6 +30,7 @@
         'wizards/confirm_replace_wizard_view.xml',
         'views/res_config_settings_views.xml',
         'views/sale_order_views.xml',
+        'report/sale_order_report_templates.xml',
     ],
     'installable': True,
     'application': True,
