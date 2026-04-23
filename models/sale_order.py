@@ -91,17 +91,11 @@ class SaleOrder(models.Model):
         xml_bytes = base64.b64decode(self.xml_file)
         filename = self.xml_filename or 'design.xml'
 
-        # Pass the partner's discount percentage so the API returns pre-discounted costs
-        discount_pct = 0.0
-        if 'design_flex_discount_id' in self.env['res.partner']._fields:
-            discount_pct = self.partner_id.design_flex_discount_id.percentage or 0.0
-
         try:
             response = requests.post(
                 f"{api_endpoint}/parse",
                 headers={'Authorization': f'Bearer {api_key}'},
                 files={'file': (filename, xml_bytes, 'application/xml')},
-                data={'discount_pct': discount_pct},
                 timeout=30,
             )
         except requests.exceptions.Timeout:
