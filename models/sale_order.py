@@ -200,7 +200,7 @@ class SaleOrder(models.Model):
                 'order_id': self.id,
                 'product_id': product.id,
                 'product_uom_qty': qty,
-                'product_uom': uom_id,
+                'product_uom_id': uom_id,
                 'name': description or product.name,
                 'price_unit': round(cost_price * (1 + default_markup / 100.0), 2),
                 'import_cost': cost_price,
@@ -256,7 +256,7 @@ class SaleOrder(models.Model):
                 'product_id': item.product_id.id,
                 'name': item.description or item.product_id.name,
                 'product_uom_qty': item.quantity,
-                'product_uom': item.product_id.uom_id.id,
+                'product_uom_id': item.product_id.uom_id.id,
                 'price_unit': item.product_id.lst_price,
                 'sequence': section_sequence + ((idx + 1) * 5),
             })
@@ -317,7 +317,7 @@ class SaleOrder(models.Model):
                 'product_id': item.product_id.id,
                 'name': item.description or item.product_id.name,
                 'product_uom_qty': item.quantity,
-                'product_uom': item.product_id.uom_id.id,
+                'product_uom_id': item.product_id.uom_id.id,
                 'price_unit': item.product_id.lst_price,
                 'sequence': section_sequence + ((idx + 1) * 5),
             })

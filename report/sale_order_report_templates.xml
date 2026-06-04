@@ -14,7 +14,7 @@
         </xpath>
 
         <!-- Cabinet spec detail block inside the description cell -->
-        <xpath expr="//td[@name='td_name']" position="inside">
+        <xpath expr="//td[@name='td_product_name']" position="inside">
             <t t-if="not line.display_type and (
                 line.cabinet_code
                 or line.width or line.height or line.depth

@@ -17,7 +17,7 @@
         Also overrides _prepare_import_line_vals() on sale.order to populate
         these fields automatically during import.
     """,
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Sales',
     'author': 'Rigel Cabinetry',
     'license': 'OPL-1',
